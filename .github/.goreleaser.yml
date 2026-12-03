@@ -9,6 +9,8 @@ builds:
   - id: ridl-lsp
     main: ./cmd/ridl-lsp
     binary: ridl-lsp
+    env:
+      - CGO_ENABLED=0
     goos:
       - darwin
       - linux
@@ -40,7 +42,7 @@ release:
 
     ## Build from source
     ```
-    go install -ldflags="-s -w -X github.com/webrpc/ridl-lsp.VERSION=v{{.Version}}" github.com/webrpc/ridl-lsp/cmd/ridl-lsp@v{{.Version}}
+    CGO_ENABLED=0 go install -ldflags="-s -w -X github.com/webrpc/ridl-lsp.VERSION=v{{.Version}}" github.com/webrpc/ridl-lsp/cmd/ridl-lsp@v{{.Version}}
     ```
 
     ## Download binaries
