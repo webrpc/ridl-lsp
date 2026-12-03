@@ -3,10 +3,10 @@
 all: build test lint
 
 build:
-	go build -ldflags="-s -w -X github.com/webrpc/ridl-lsp.VERSION=$$(git describe --tags --always 2>/dev/null || echo dev)" -o ./bin/ridl-lsp ./cmd/ridl-lsp
+	CGO_ENABLED=0 go build -ldflags="-s -w -X github.com/webrpc/ridl-lsp.VERSION=$$(git describe --tags --always 2>/dev/null || echo dev)" -o ./bin/ridl-lsp ./cmd/ridl-lsp
 
 install:
-	go install -ldflags="-s -w -X github.com/webrpc/ridl-lsp.VERSION=$$(git describe --tags --always 2>/dev/null || echo dev)" ./cmd/ridl-lsp
+	CGO_ENABLED=0 go install -ldflags="-s -w -X github.com/webrpc/ridl-lsp.VERSION=$$(git describe --tags --always 2>/dev/null || echo dev)" ./cmd/ridl-lsp
 
 lint:
 	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint run ./... --fix -c .golangci.yml
